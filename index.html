@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nefise</title>
+
+<style>
+
+body{
+margin:0;
+font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+overflow:hidden;
+color:white;
+}
+
+.container{
+backdrop-filter: blur(25px);
+background: rgba(255,255,255,0.08);
+border-radius:25px;
+padding:40px;
+width:80%;
+max-width:800px;
+text-align:center;
+box-shadow:0 10px 40px rgba(0,0,0,0.4);
+}
+
+.rainbow{
+font-size:22px;
+margin:20px 0;
+opacity:0;
+transform:translateY(20px);
+animation:fadeUp 1.6s forwards;
+background: linear-gradient(90deg,red,orange,yellow,green,cyan,blue,violet);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+background-size:400%;
+animation:rainbow 6s linear infinite, fadeUp 1.6s forwards;
+}
+
+@keyframes rainbow{
+0%{background-position:0%}
+100%{background-position:400%}
+}
+
+@keyframes fadeUp{
+to{
+opacity:1;
+transform:translateY(0);
+}
+}
+
+#countdown{
+font-size:28px;
+margin-top:30px;
+opacity:0;
+}
+
+.final{
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+background:url("https://images.unsplash.com/photo-1507525428034-b723cf961d3e") center/cover no-repeat;
+opacity:0;
+transition:2s;
+}
+
+.finalText{
+font-size:45px;
+font-weight:600;
+text-align:center;
+backdrop-filter: blur(15px);
+padding:30px 50px;
+border-radius:20px;
+background:rgba(255,255,255,0.2);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<div class="rainbow" style="animation-delay:0s">
+Nefise… bazen bir insanın varlığı bile dünyayı güzelleştirmeye yetiyor.
+</div>
+
+<div class="rainbow" style="animation-delay:2s">
+Senin gülüşün sanki karanlık bir geceye doğan ilk yıldız gibi.
+</div>
+
+<div class="rainbow" style="animation-delay:4s">
+İnsan bazı insanlarla karşılaşınca kalbinin neden daha hızlı attığını anlıyor.
+</div>
+
+<div class="rainbow" style="animation-delay:6s">
+Sen sadece güzel biri değilsin… bulunduğun her yeri güzelleştiren bir ışık gibisin.
+</div>
+
+<div class="rainbow" style="animation-delay:8s">
+Bazen kelimeler yetmez ama yine de söylemek gerekir… iyi ki varsın.
+</div>
+
+<div id="countdown">15</div>
+
+</div>
+
+<div class="final" id="final">
+<div class="finalText">
+6 EYLÜL'DE DOĞAN BENİM MİNİK YILDIZIM ✨
+</div>
+</div>
+
+<script>
+
+let countdownEl=document.getElementById("countdown");
+let main=document.getElementById("main");
+let final=document.getElementById("final");
+
+setTimeout(()=>{
+countdownEl.style.opacity="1";
+let time=15;
+
+let timer=setInterval(()=>{
+time--;
+countdownEl.innerText=time;
+
+if(time<=0){
+clearInterval(timer);
+main.style.opacity="0";
+
+setTimeout(()=>{
+final.style.opacity="1";
+},1000);
+}
+
+},1000);
+
+},10000);
+
+</script>
+
+</body>
+</html>
